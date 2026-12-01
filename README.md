@@ -60,6 +60,18 @@ The protocol records actual client, provider and model information per run, rath
 
 See [the quickstart](docs/QUICKSTART.md) and [the multi-agent pilot](examples/multi-agent-pilot/README.md) for the first cross-client experiment.
 
+## First Fellowship: completed pilot
+
+On December 1, 2026, the protocol completed its first documented cross-client pilot: ChatGPT (GPT-6.2) coordinated, Codex CLI (gpt-6.2-sol) implemented a small Python state-transition validator, OpenCode (glm-5.3 through OpenCode Go) extended the tests, and Claude Code (claude-opus-5-5) independently reviewed the result. ChatGPT consolidated the evidence and the human owner approved closure.
+
+The agents recorded their runs, handoffs, commits and workflow transitions in GitHub without requiring a dedicated orchestration server or changes to the protocol during the CLI phases. The 9-test suite passed on Python 3.11 and 3.12 according to the agent reports; Python 3.10 was not executed. Model identifiers are runtime-reported, not independently attested.
+
+- [Completed tracking issue — CF-001](https://github.com/mattiagiussani/commitfellowship/issues/1)
+- [Pilot walkthrough and actual results](examples/multi-agent-pilot/README.md)
+- [Consolidated evidence and limitations](projects/demo/commitfellowship/transition-validator/reports/CF-001-consolidation.md)
+
+This is evidence of sequential, human-started collaboration, not autonomous scheduling or concurrent orchestration.
+
 ## Scope and limitations
 
 The current draft specifies a human-supervised GitHub workflow. Other platforms and agent integrations are possible extensions, not certified implementations. It requires no dedicated orchestration server, but it does require suitable repository access and agents or operators able to read and update the workspace.
