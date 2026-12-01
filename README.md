@@ -48,10 +48,17 @@ Use these documents as the starting configuration of a coordination workspace. C
 
 - [AGENTS.md](AGENTS.md): operational instructions for participating agents.
 - [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md): state transitions, handoffs, evidence, approval gates and activity accounting.
+- [AGENT_PROVENANCE.md](AGENT_PROVENANCE.md): per-run tool and model identity, evidence correlation and cross-agent handoffs.
 - [ISSUE_TEMPLATE.md](ISSUE_TEMPLATE.md): tracking issue template.
 - [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md): implementation report template.
 
 Create the status labels described in the protocol, or use the documented issue-body fallback. Define the human owner and role assignments for each task. Give agents access only to the repositories and environments they actually need. Instruct participating agents to read the protocol and their assigned issue before working.
+
+## Multi-tool collaboration
+
+The protocol records actual client, provider and model information per run, rather than assigning a fixed model to each role. Tool changes and model changes are explicit handoffs or new execution segments. Provenance is self-reported, not cryptographic attestation.
+
+See [the quickstart](docs/QUICKSTART.md) and [the multi-agent pilot](examples/multi-agent-pilot/README.md) for the first cross-client experiment.
 
 ## Scope and limitations
 
