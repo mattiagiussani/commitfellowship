@@ -8,6 +8,12 @@ Coordinate human operators and AI agents through GitHub Issues and Markdown docu
 
 The human owner is accountable for approvals and final validation. The coordinator prepares work, the implementer executes it, and the reviewer evaluates evidence. These roles may be assigned to different agents or human operators; they do not depend on a particular model or provider.
 
+## Agent provenance and handoffs
+
+Every substantive AI execution segment must have an identified run. Follow [AGENT_PROVENANCE.md](AGENT_PROVENANCE.md) for tool, tool version, provider, model, source of model identification, run correlation and cross-agent handoffs. Record actual runtime information where available; unknown is valid. Link AI-authored status transitions, checkpoints and reports to their run IDs. Do not equate GitHub account identity with agent identity.
+
+An authorized handoff can transfer the active role without changing the task state. The outgoing actor records a checkpoint and offer; the incoming actor re-reads the issue and evidence, registers a new run and accepts the handoff. This does not start an external process or authorize new work. Only one actor should update the same task at a time unless a safe concurrency procedure is explicitly established.
+
 ## Hierarchy
 
 `projects/<scope>/<project>/<feature>/{tasks,reports,decisions}/`.
@@ -113,7 +119,7 @@ Duration: <actual minutes> | reportable: <yes|no|to be verified>
 Reference: <commit, report or deliverable> | note: <brief description>
 ```
 
-Treat [TIME], [PAUSE] and [STATUS] events as append-only. Correct mistakes using a new [CORRECTION] comment referencing the original event rather than rewriting history. This is a procedural rule, not a guarantee of immutable GitHub storage. Validate accounting data before using it for billing or transferring it to an official reporting system.
+Treat [TIME], [PAUSE], [STATUS], [RUN] and [HANDOFF] events as append-only. Correct mistakes using a new [CORRECTION] comment referencing the original event rather than rewriting history. This is a procedural rule, not a guarantee of immutable GitHub storage. Validate accounting data before using it for billing or transferring it to an official reporting system.
 
 Use the [issue template](ISSUE_TEMPLATE.md) and [implementation report template](REPORT_TEMPLATE.md).
 
