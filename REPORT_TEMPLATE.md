@@ -6,6 +6,14 @@
 **Implementer:**  
 **Outcome:** IMPLEMENTED | BLOCKED
 
+## Execution provenance
+
+| Run ID | Actor / role | Tool / version | Provider | Model / source | Contribution |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+Link the corresponding [RUN] issue events. Use unknown for unavailable runtime facts.
+
 ## Summary
 
 <short description>
