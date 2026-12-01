@@ -72,6 +72,10 @@ The agents recorded their runs, handoffs, commits and workflow transitions in Gi
 
 This is evidence of sequential, human-started collaboration, not autonomous scheduling or concurrent orchestration.
 
+## Roadmap
+
+The next proposed milestone is parallel collaboration across isolated tasks and branches, followed by optional automated agent dispatch. See [TODO.md](TODO.md) for the planning backlog and the next proposed experiment, **The Fellowship Splits**.
+
 ## Scope and limitations
 
 The current draft specifies a human-supervised GitHub workflow. Other platforms and agent integrations are possible extensions, not certified implementations. It requires no dedicated orchestration server, but it does require suitable repository access and agents or operators able to read and update the workspace.
