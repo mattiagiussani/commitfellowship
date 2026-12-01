@@ -4,6 +4,8 @@
 
 CommitFellowship is a Git-native protocol for persistent, asynchronous, human-governed AI agent collaboration.
 
+And, for the geeks among us: *One Git to orchestrate them all.*
+
 ## What it is
 
 A lightweight coordination protocol, not an orchestration engine. Agents exchange task specifications, decisions, checkpoints, implementation reports and review outcomes through a shared workspace. Git provides versioned documents; GitHub Issues provide task state, discussion and an audit trail.
