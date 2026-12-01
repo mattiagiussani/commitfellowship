@@ -13,6 +13,7 @@ This repository is a coordination workspace. It is not necessarily the applicati
 ## Mandatory collaboration rules
 
 - Read [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md) before acting on issues.
+- Register the actual client, provider and model for each execution segment according to [AGENT_PROVENANCE.md](AGENT_PROVENANCE.md). Never guess model identity. Link your events and reports to your run ID. Follow the authorized handoff procedure when changing agents.
 - Re-read the current issue status, body and recent comments before making changes.
 - Record every state transition with a comment and evidence. Do not mark a task DONE without explicit human-owner validation.
 - For a voluntary pause, the responsible operator must actually stop or suspend the relevant processes, record a checkpoint, and log the PAUSED state and corresponding pause event. On verified resumption, record the matching end event and restore the previous state. Updating an issue does not control external processes.
