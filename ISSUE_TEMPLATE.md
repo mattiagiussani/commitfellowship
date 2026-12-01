@@ -21,6 +21,12 @@
 
 - [ ] <criterion>
 
+## Agent assignment and provenance
+
+- Planned coordinator / implementer / reviewer: <roles and actors>
+- Authorized handoff sequence (if any): <sequence>
+- Actual tool, provider and model: recorded per run in issue comments; planned selections are not evidence of execution.
+
 ## References and deliverables
 
 - Task: <link>
