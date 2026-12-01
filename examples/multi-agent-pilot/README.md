@@ -1,6 +1,6 @@
 # The first Fellowship — multi-client pilot
 
-**Status:** planned; runtime execution not yet verified.
+**Status:** completed and accepted by the human owner on 2026-12-01. See [tracking issue #1](https://github.com/mattiagiussani/commitfellowship/issues/1).
 
 The goal is to verify real handoffs between independent sessions and observe tool/model provenance without a dedicated orchestration service.
 
@@ -16,6 +16,24 @@ The goal is to verify real handoffs between independent sessions and observe too
 | 5 | Human owner | Approver | Decide whether to authorize DONE |
 
 The owner starts each client explicitly. Only one actor writes the task at a time. Choose distinct model identifiers/providers where available, and record actual selections rather than assuming them from the client names. OpenCode may use a different inference provider from both other CLI tools.
+
+## Actual results
+
+| Run | Client | Provider | Model (runtime-reported) | Result |
+| --- | --- | --- | --- | --- |
+| CF-001-r01 | ChatGPT | OpenAI | GPT-6.2 | Specification and coordination |
+| CF-001-r02 | Codex CLI 0.171.0 | OpenAI | gpt-6.2-sol | Validator and 5 passing tests |
+| CF-001-r03 | OpenCode 2.4.3 | opencode-go | glm-5.3 | Extended suite to 9 passing tests |
+| CF-001-r04 | Claude Code 2.1.333 | Anthropic | claude-opus-5-5 | Independent review passed |
+| CF-001-r05 | ChatGPT | OpenAI | GPT-6.2 | Consolidation and recording of human approval |
+
+The human owner started each client explicitly. The CLI agents reported recovering context through shared artifacts without importing the other agents' conversations. The recorded workflow reached DONE after explicit human approval. No protocol changes were required during the CLI phases.
+
+The reviewer reported 16,250 independent protocol-derived comparisons with zero mismatches; this temporary oracle was not committed. The 9-test suite passed on Python 3.11 and 3.12 according to the implementer and reviewer. Python 3.10 was not executed and remains an accepted pilot limitation.
+
+See the [consolidation report](../../projects/demo/commitfellowship/transition-validator/reports/CF-001-consolidation.md) for evidence and limitations, and [the owner's approval](https://github.com/mattiagiussani/commitfellowship/issues/1#issuecomment-7310540115) for the final decision.
+
+The experiment demonstrates sequential, human-started collaboration with self-reported provenance. It does not validate concurrent writers, automated dispatch, subagent attribution, mid-task model switching or runtime pause/resume.
 
 ## Workspace
 
