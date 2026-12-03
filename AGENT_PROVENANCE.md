@@ -4,7 +4,7 @@ CommitFellowship separates a logical role (coordinator, implementer, reviewer) f
 
 ## Required run record
 
-Before the first substantive action in a new execution segment, publish an append-only [RUN] event on the tracking issue. Use a unique task-scoped run ID. Start a new record whenever the actor, role, tool, provider or selected model changes, including when a known subagent performs independently attributable work.
+Before the first substantive action in a new execution segment, publish an append-only [RUN] event on the tracking issue. Use a unique task-scoped run ID. Start a new record whenever the actor, role, tool, provider, selected model or configured reasoning effort changes, including when a known subagent performs independently attributable work.
 
 ```text
 [RUN] id: <task-id>-<unique-suffix> | actor: <public agent identifier> | role: <role>
@@ -17,7 +17,8 @@ model_source: <runtime-reported|operator-reported|configured|unknown>
 - **Provider** is the known inference provider or routing service. Record an upstream provider separately only when actually known.
 - **Model** is the exact available identifier; preserve aliases as aliases. Do not infer the resolved backend from an alias, brand or configured default. If a distinct resolved model is exposed, add `resolved_model` and its source.
 - **Model source** describes how the identifier was obtained. A configured model is not proof of actual backend execution. If unknown, say unknown.
-- Optional fields: reasoning effort, harness/plugin and version, upstream provider, parent run ID, public environment identifier. Record only observed or operator-confirmed values and identify the source when ambiguous.
+- Record reasoning_effort and reasoning_effort_source (runtime-reported, operator-reported, configured or unknown) for new runs under the preflight convention. Use unknown where unavailable. An effort recommendation is not an observed value.
+- Optional fields: harness/plugin and version, upstream provider, parent run ID, public environment identifier. Record only observed or operator-confirmed values and identify the source when ambiguous.
 - A run ID is a public correlation key, not a provider session ID, account identifier or credential. Do not publish raw diagnostic logs, local paths, private configuration, secrets or internal account identifiers.
 - If a human performs the action without AI, identify the human role and use not-applicable for model/provider fields. Human approval must not be attributed to an agent.
 
@@ -35,9 +36,13 @@ tool: OpenCode | tool_version: unknown | interface: cli
 provider: unknown | model: unknown | model_source: unknown
 ```
 
+## Preflight and configuration
+
+Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Correlate an append-only [PREFLIGHT] event to the run, including expected and observed configuration, sources, result and any explicit override. A stopped preflight may use run: not-started; it does not claim work. Repeat preflight and register a new run after changing the selected configuration. The convention applies prospectively: do not rewrite historical events.
+
 ## Linking actions and evidence
 
-Append `run: <run-id>` to AI-authored [STATUS] and [HANDOFF] events and checkpoint entries. Include relevant run IDs in implementation and review reports. When an artifact incorporates several runs, identify each contribution separately; do not overwrite the original provenance. A reviewer must record their own run, rather than reuse the implementer's run ID.
+Append `run: <run-id>` to AI-authored [STATUS], [HANDOFF] and [PREFLIGHT] events (except a stopped preflight using not-started) and checkpoint entries. Include relevant run IDs in implementation and review reports. When an artifact incorporates several runs, identify each contribution separately; do not overwrite the original provenance. A reviewer must record their own run, rather than reuse the implementer's run ID.
 
 When the owner authorizes a transfer between agents, the outgoing agent writes a checkpoint and a handoff event, naming the intended recipient. The incoming agent re-reads the canonical issue state and referenced evidence, starts its own run and records acceptance. A handoff is not an implicit state transition, execution trigger or authorization grant.
 
