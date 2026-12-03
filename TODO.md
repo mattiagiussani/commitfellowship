@@ -12,6 +12,15 @@ This is a planning backlog, not an execution queue. Items below do not authorize
 
 The pilot is complete and accepted; a formal 0.1.0 release has not yet been published.
 
+## 0.1.1 — Resource governance and shared assets
+
+- [x] Specify per-phase configuration recommendations, manual preflight, overrides and legacy compatibility.
+- [x] Add an editable catalog and qualitative resource profiles.
+- [x] Specify shared asset discovery, integrity, usage rights and version references.
+- [ ] Independently review and validate the documentation in CF-002.
+- [ ] Exercise MATCH, MISMATCH, UNVERIFIED and OVERRIDE with actual clients; test a configuration change and an effort not exposed by the runtime.
+- [ ] Validate an authorized shared-asset import and independent consumption with a real, redistributable test asset.
+
 ## 0.2 — Parallel collaboration (next priority)
 
 - [ ] Define a parent task, independent child tasks, explicit dependencies and a join condition.
@@ -59,7 +68,8 @@ Do not claim safe concurrent writers on one issue or automatic locking until tho
 - [ ] Design a dispatcher that launches a suitable agent when an authorized task is ready or a handoff has been accepted by the scheduling policy.
 - [ ] Investigate supported non-interactive CLI invocation, session bootstrap, provider/model selection and exit/result capture for Codex CLI, OpenCode and Claude Code.
 - [ ] Assess supported API or integration paths for the coordinator; do not assume the consumer ChatGPT desktop session can be programmatically controlled.
-- [ ] Generate the bootstrap prompt from the current task, protocol and assigned role.
+- [ ] Generate the bootstrap prompt from the current task, protocol and assigned role; resolve the execution recommendation before process startup.
+- [ ] Implement and validate client-native configuration mappings, actual configuration checks, authorized budget limits, quota handling and explicit fallback policies.
 - [ ] Track process identity, actual runtime provenance, checkpoints and completion evidence; prevent duplicate launches and stale execution.
 - [ ] Keep human approval and production authorization gates explicit, even when dispatch is automated.
 - [ ] Demonstrate a complete automatically dispatched workflow with a human approval gate.
