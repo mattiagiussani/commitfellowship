@@ -1,0 +1,9 @@
+schemaVersion: "1.0"
+basis: "Fictional example; replace with locally verified aliases and observations."
+models:
+  - client: example-cli
+    provider: example-provider
+    model: example-model
+    resource_profile: balanced
+    suggested_use: "Illustrative general-purpose task"
+    evidence: "None; fictional configuration"
