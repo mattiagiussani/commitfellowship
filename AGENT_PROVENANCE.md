@@ -4,7 +4,7 @@ CommitFellowship separates a logical role (coordinator, implementer, reviewer) f
 
 ## Required run record
 
-Before the first substantive action in a new execution segment, publish an append-only [RUN] event on the tracking issue. Use a unique task-scoped run ID. Start a new record whenever the actor, role, tool, provider or selected model changes, including when a known subagent performs independently attributable work.
+Before the first substantive action in a new execution segment, publish an append-only [RUN] event on the tracking issue. Use a unique task-scoped run ID. Start a new record whenever the actor, role, tool, provider, selected model or selected reasoning effort changes, including when a known subagent performs independently attributable work.
 
 ```text
 [RUN] id: <task-id>-<unique-suffix> | actor: <public agent identifier> | role: <role>
@@ -17,7 +17,8 @@ model_source: <runtime-reported|operator-reported|configured|unknown>
 - **Provider** is the known inference provider or routing service. Record an upstream provider separately only when actually known.
 - **Model** is the exact available identifier; preserve aliases as aliases. Do not infer the resolved backend from an alias, brand or configured default. If a distinct resolved model is exposed, add `resolved_model` and its source.
 - **Model source** describes how the identifier was obtained. A configured model is not proof of actual backend execution. If unknown, say unknown.
-- Optional fields: reasoning effort, harness/plugin and version, upstream provider, parent run ID, public environment identifier. Record only observed or operator-confirmed values and identify the source when ambiguous.
+- Record reasoning_effort and reasoning_effort_source (runtime-reported, operator-reported, configured, unknown). Use unknown when unavailable. Keep recommendations separate from actual provenance.
+- Optional fields: harness/plugin and version, upstream provider, parent run ID, public environment identifier. Record only observed or operator-confirmed values and identify the source when ambiguous.
 - A run ID is a public correlation key, not a provider session ID, account identifier or credential. Do not publish raw diagnostic logs, local paths, private configuration, secrets or internal account identifiers.
 - If a human performs the action without AI, identify the human role and use not-applicable for model/provider fields. Human approval must not be attributed to an agent.
 
@@ -34,6 +35,10 @@ provider: OpenAI | model: unknown | model_source: unknown
 tool: OpenCode | tool_version: unknown | interface: cli
 provider: unknown | model: unknown | model_source: unknown
 ```
+
+## Execution preflight
+
+Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Record the phase recommendation, observed values, sources, result and human decision in a separate append-only [PREFLIGHT] event. Correlate it with the RUN before substantive execution. A stopped attempt may use run: not-started. Model or effort changes require fresh preflight and RUN. An operator-confirmed value is not runtime attestation; an authorized mismatch is OVERRIDE, not MATCH. Historical records remain unchanged.
 
 ## Linking actions and evidence
 
