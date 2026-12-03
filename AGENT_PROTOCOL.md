@@ -1,12 +1,20 @@
 # CommitFellowship — Agent Collaboration Protocol
 
-**Version:** 0.1.0-draft
+**Version:** 0.1.1-draft
 
 ## Purpose and boundaries
 
-Coordinate human operators and AI agents through GitHub Issues and Markdown documents while keeping application source code in its designated repositories. The coordination workspace contains only authorized documentation, never restricted data or credentials.
+Coordinate human operators and AI agents through GitHub Issues and Markdown documents while keeping application source code in its designated repositories. The coordination workspace contains only authorized coordination documentation and shared assets, never restricted data or credentials.
 
 The human owner is accountable for approvals and final validation. The coordinator prepares work, the implementer executes it, and the reviewer evaluates evidence. These roles may be assigned to different agents or human operators; they do not depend on a particular model or provider.
+
+## Model selection and resource governance
+
+Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Recommend client, provider, model, reasoning effort and resource profile for each phase. The human operator selects the configuration before launch. The agent performs minimal preflight before claiming or advancing work: unresolved MISMATCH or UNVERIFIED requires correction or explicit human authorization. Record MATCH, OVERRIDE or LEGACY and link PREFLIGHT to the new RUN. No automatic switching, escalation or budget enforcement is provided. Existing tasks without an execution block remain compatible. No new workflow states are introduced.
+
+## Shared assets
+
+Follow [SHARED_ASSETS.md](docs/SHARED_ASSETS.md) for versioned, authorized resources. A task may declare `branding: <brand>`; resolve its manifest and guidelines, verify availability and usage rights, and record the revision and assets actually used. Do not rely on an operator's local filesystem or publish unauthorized originals.
 
 ## Agent provenance and handoffs
 
@@ -119,7 +127,7 @@ Duration: <actual minutes> | reportable: <yes|no|to be verified>
 Reference: <commit, report or deliverable> | note: <brief description>
 ```
 
-Treat [TIME], [PAUSE], [STATUS], [RUN] and [HANDOFF] events as append-only. Correct mistakes using a new [CORRECTION] comment referencing the original event rather than rewriting history. This is a procedural rule, not a guarantee of immutable GitHub storage. Validate accounting data before using it for billing or transferring it to an official reporting system.
+Treat [TIME], [PAUSE], [STATUS], [RUN], [HANDOFF] and [PREFLIGHT] events as append-only. Correct mistakes using a new [CORRECTION] comment referencing the original event rather than rewriting history. This is a procedural rule, not a guarantee of immutable GitHub storage. Validate accounting data before using it for billing or transferring it to an official reporting system.
 
 Use the [issue template](ISSUE_TEMPLATE.md) and [implementation report template](REPORT_TEMPLATE.md).
 
