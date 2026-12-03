@@ -1,0 +1,14 @@
+schemaVersion: "1.0"
+profiles:
+  economy:
+    use: "Short, bounded or repetitive work"
+  balanced:
+    use: "Ordinary implementation, testing and analysis"
+  premium:
+    use: "Complex architecture or critical review; explicit justification"
+  unclassified:
+    use: "Uncalibrated or uncertain configurations"
+defaults:
+  mismatch_policy: require_confirmation
+  automatic_escalation: false
+  budget_enforcement: not-implemented
