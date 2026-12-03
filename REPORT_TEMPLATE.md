@@ -14,6 +14,14 @@
 
 Link the corresponding [RUN] issue events. Use unknown for unavailable runtime facts.
 
+## Execution configuration and shared assets
+
+- Phase recommendation and specification revision:
+- PREFLIGHT result, observed values and sources, any human override:
+- Actual reasoning effort and source:
+- Measured AI usage (if available; units and source):
+- Shared asset manifest revision, assets used and limitations (if applicable):
+
 ## Summary
 
 <short description>
