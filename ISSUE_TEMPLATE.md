@@ -27,6 +27,23 @@
 - Authorized handoff sequence (if any): <sequence>
 - Actual tool, provider and model: recorded per run in issue comments; planned selections are not evidence of execution.
 
+## Execution recommendation (per phase)
+
+See [model selection](docs/MODEL_SELECTION.md). Include the following block in the canonical task specification, replacing fictional example identifiers with verified local aliases. Explain an absent recommendation.
+
+```yaml
+execution:
+  client: example-cli
+  provider: example-provider
+  recommended_model: example-model
+  reasoning_effort: medium
+  resource_profile: balanced
+  mismatch_policy: require_confirmation
+  automatic_escalation: false
+```
+
+Record actual configuration and preflight separately in issue events. Optionally declare `branding: example-brand` for authorized shared resources; see [shared assets](docs/SHARED_ASSETS.md).
+
 ## References and deliverables
 
 - Task: <link>
