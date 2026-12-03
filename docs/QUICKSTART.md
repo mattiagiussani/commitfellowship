@@ -10,13 +10,17 @@
 
 ## Start a task
 
-The coordinator creates a task specification, tracking issue and acceptance criteria. The human owner authorizes the work and identifies who may claim it. Every participating agent reads the current issue, protocol and relevant files, then records its actual runtime provenance.
+The coordinator creates a task specification, tracking issue and acceptance criteria. The human owner authorizes the work and identifies who may claim it. For each AI phase, the coordinator specifies the recommended configuration or explains why it is not prescribed. The operator checks the selection before startup; the agent performs the minimal [preflight](MODEL_SELECTION.md) before substantive work and records actual runtime provenance separately. Resolve a mismatch or unknown required value through manual selection or explicit authorization.
 
 A generic session bootstrap prompt is available in [AGENT_BOOTSTRAP.md](AGENT_BOOTSTRAP.md). It deliberately avoids dependence on a particular CLI flag or provider.
 
+## Use shared resources
+
+Declare an optional brand identifier, such as `branding: example-brand`, in the task specification. Follow [shared asset management](SHARED_ASSETS.md) and check the canonical manifest, file integrity and publication rights. The example is fictional and intentionally contains no usable graphics.
+
 ## Change agents or models
 
-The outgoing agent publishes a checkpoint and a handoff offer. The human owner starts the next tool after the previous writer has stopped. The incoming agent reloads the remote repository state, reads the evidence, registers a new run and accepts the handoff. Do not copy entire chat transcripts or rely on undocumented local changes.
+The outgoing agent publishes a checkpoint and a handoff offer. The human owner starts the next tool after the previous writer has stopped. The incoming agent reloads the remote repository state, reads the evidence, performs a new preflight, registers a new run and accepts the handoff. Do not copy entire chat transcripts or rely on undocumented local changes.
 
 A model or tool change does not automatically change the issue status. A genuine voluntary pause uses the separate PAUSED procedure.
 
