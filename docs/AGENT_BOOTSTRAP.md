@@ -1,6 +1,6 @@
 # Universal agent bootstrap prompt
 
-Use the following prompt in an agent with the required repository access. Replace the placeholders. Tool-specific instructions and actual model selection remain local to the operator.
+Use the following prompt in an agent with the required repository access. Replace the placeholders. Show the phase recommendation to the operator before launch. Model selection remains manual; see [MODEL_SELECTION.md](MODEL_SELECTION.md).
 
 ```text
 You are participating in CommitFellowship.
@@ -10,13 +10,20 @@ Tracking issue: <number>
 Assigned role and phase: <role and phase>
 Authorized task ID: <task-id>
 
-Read the current remote AGENTS.md, AGENT_PROTOCOL.md and
-AGENT_PROVENANCE.md. Read the issue body, labels, comments,
-linked task specification and any existing checkpoint or report.
+Before bulk reading, read AGENTS.md, AGENT_PROTOCOL.md,
+docs/MODEL_SELECTION.md, the issue and the assigned phase's
+execution block. Compare recommended and observed configuration.
+Stop on unresolved MISMATCH or UNVERIFIED and request manual
+correction or explicit human authorization. Do not auto-switch.
+For legacy tasks, record LEGACY and continue.
+After preflight passes, read AGENT_PROVENANCE.md, issue comments,
+the complete specification and relevant checkpoints/reports.
+For shared assets, read docs/SHARED_ASSETS.md and the manifest.
 
 Verify your assignment and the current state before changing anything.
 Register a new [RUN] with your actual client, tool version, inference
-provider, model identifier and model_source. Use unknown for facts
+provider, model identifier, model_source and reasoning effort/source.
+Correlate PREFLIGHT with the RUN before substantive work. Use unknown for facts
 you cannot verify. Never reveal credentials, local private paths,
 account IDs or raw diagnostic logs.
 
