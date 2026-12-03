@@ -1,0 +1,24 @@
+schemaVersion: "1.0"
+basis: "Historical aliases from the public CF-001 pilot; resource profiles are illustrative suggestions, not measured performance, cost or live availability."
+models:
+  - client: codex
+    provider: openai
+    model: gpt-6.2-sol
+    resource_profile: balanced
+    suggested_use: "Ordinary implementation and testing; validate for the task."
+    reasoning_effort: null
+    evidence: "CF-001 public pilot; actual invocation mapping not established here."
+  - client: opencode
+    provider: opencode-go
+    model: glm-5.3
+    resource_profile: balanced
+    suggested_use: "Analysis, implementation or test work; validate for the task."
+    reasoning_effort: null
+    evidence: "CF-001 public pilot; upstream provider not independently established."
+  - client: claude-code
+    provider: anthropic
+    model: claude-opus-5-5
+    resource_profile: premium
+    suggested_use: "Critical review or complex analysis; validate for the task."
+    reasoning_effort: null
+    evidence: "CF-001 public pilot; no comparative cost or quality measurement."
