@@ -42,6 +42,15 @@ READY -> IN_PROGRESS -> IMPLEMENTED -> REVIEW -> REVIEWED -> DONE
 
 The protocol also supports pauses, blockers, feedback requests and review iterations.
 
+## Model selection and shared resources
+
+The 0.1.1 draft adds two optional coordination conventions:
+
+- [Model selection and resource governance](docs/MODEL_SELECTION.md): phase-specific recommendations, editable model catalog, qualitative resource profiles and manual preflight. The operator retains control over configuration, exceptions and escalation.
+- [Shared asset management](docs/SHARED_ASSETS.md): canonical, versioned resources with manifests, integrity checks and visibility-aware publication rights.
+
+Preflight is a procedural safeguard, not automatic model switching or a technical spending limit. Shared resources are optional and must be authorized for the workspace.
+
 ## Getting started
 
 Use these documents as the starting configuration of a coordination workspace. Choose its visibility according to the information you are authorized to share.
@@ -51,8 +60,9 @@ Use these documents as the starting configuration of a coordination workspace. C
 - [AGENT_PROVENANCE.md](AGENT_PROVENANCE.md): per-run tool and model identity, evidence correlation and cross-agent handoffs.
 - [ISSUE_TEMPLATE.md](ISSUE_TEMPLATE.md): tracking issue template.
 - [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md): implementation report template.
+- [CHANGELOG.md](CHANGELOG.md): documentation revisions.
 
-Create the status labels described in the protocol, or use the documented issue-body fallback. Define the human owner and role assignments for each task. Give agents access only to the repositories and environments they actually need. Instruct participating agents to read the protocol and their assigned issue before working.
+Create the status labels described in the protocol, or use the documented issue-body fallback. Define the human owner and role assignments for each task. Give agents access only to the repositories and environments they actually need. Show the phase's recommended configuration to the operator before launching an agent. Instruct participating agents to perform preflight, read the protocol and their assigned issue before substantive work.
 
 ## Multi-tool collaboration
 
@@ -82,4 +92,4 @@ The current draft specifies a human-supervised GitHub workflow. Other platforms 
 
 A state change does not launch, stop or resume an external agent. The protocol is not a security sandbox, a concurrency lock or a substitute for human authorization. Review evidence is limited to the artifacts actually inspected.
 
-**Project status:** initial public draft. Licensing terms have not yet been established; public visibility alone does not grant an open-source license.
+**Project status:** 0.1.1-draft (documentation revision, not a formal release). Licensing terms have not yet been established; public visibility alone does not grant an open-source license.
