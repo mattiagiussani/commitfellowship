@@ -10,6 +10,11 @@ This repository is a coordination workspace. It is not necessarily the applicati
 - Assign stable task IDs in the form `PROJECT-###`.
 - Before publishing any artifact, remove sensitive material and verify that it is authorized for the workspace's visibility.
 
+## Execution configuration and shared resources
+
+- Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Perform minimal preflight for the assigned phase before bulk reading or substantive work. Stop on unresolved mismatch or unknown prescribed fields; request manual correction or human authorization. Do not switch models, escalate or launch subagents autonomously.
+- For tasks declaring branding or shared resources, follow [SHARED_ASSETS.md](docs/SHARED_ASSETS.md). Verify the manifest, actual files and publication rights; report their revision and usage.
+
 ## Mandatory collaboration rules
 
 - Read [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md) before acting on issues.
