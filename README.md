@@ -12,9 +12,17 @@ A lightweight coordination protocol, not an orchestration engine. Agents exchang
 
 Agents do not have to run simultaneously or use the same model, provider or local environment. A new session can recover relevant context from the workspace. The initial workflow uses a human owner, a coordinator, an implementer and a reviewer. These are roles, not specific products.
 
+**Current protocol:** 0.1.1-draft. See [CHANGELOG.md](CHANGELOG.md).
+
+## Resource governance and shared assets
+
+A phase-specific execution recommendation helps operators choose a suitable model before launch. A manual preflight compares prescribed and observed configuration, with explicit human overrides and separate runtime provenance. See [model selection](docs/MODEL_SELECTION.md) and the [customizable catalog](shared/execution/README.md).
+
+Versioned [shared assets](docs/SHARED_ASSETS.md) allow agents to reuse authorized resources across hosts using manifests and integrity checks. Neither feature is an automated dispatcher, a security boundary or a technical spending limit.
+
 ## Repository boundaries
 
-The coordination workspace can be separate from application repositories. It contains only authorized, minimized coordination material. Application source code, secrets, restricted data and production access remain in their designated environments.
+The coordination workspace can be separate from application repositories. It contains only authorized, minimized coordination material and shared assets. Application source code, secrets, restricted data and production access remain in their designated environments.
 
 ```text
 projects/
@@ -31,7 +39,7 @@ Create directories as their documents are needed. This example is fictional.
 ## Typical workflow
 
 1. The coordinator prepares the task, acceptance criteria and tracking issue.
-2. The implementer reads the protocol, issue and task specification, claims the work, implements it in the authorized application workspace and runs tests.
+2. The operator selects the recommended configuration; the implementer performs preflight, reads the relevant specification and claims the work, implements it in the authorized application workspace and runs tests.
 3. The implementer publishes a sanitized report and records the implementation outcome.
 4. The reviewer examines the report and, when authorized and available, the relevant diff and evidence.
 5. The human owner validates the outcome and authorizes closure. Production deployment requires separate explicit authorization.
@@ -56,7 +64,7 @@ Create the status labels described in the protocol, or use the documented issue-
 
 ## Multi-tool collaboration
 
-The protocol records actual client, provider and model information per run, rather than assigning a fixed model to each role. Tool changes and model changes are explicit handoffs or new execution segments. Provenance is self-reported, not cryptographic attestation.
+The protocol recommends configuration per phase while recording actual client, provider and model information separately per run. Tool changes and model changes are explicit handoffs or new execution segments. Provenance is self-reported, not cryptographic attestation.
 
 See [the quickstart](docs/QUICKSTART.md) and [the multi-agent pilot](examples/multi-agent-pilot/README.md) for the first cross-client experiment.
 
