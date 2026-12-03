@@ -10,13 +10,13 @@
 
 ## Start a task
 
-The coordinator creates a task specification, tracking issue and acceptance criteria. The human owner authorizes the work and identifies who may claim it. Every participating agent reads the current issue, protocol and relevant files, then records its actual runtime provenance.
+The coordinator creates a task specification, tracking issue and acceptance criteria. The human owner authorizes the work and identifies who may claim it. The coordinator specifies recommended execution configuration per phase; the operator selects it before launch. Agents perform minimal [preflight](MODEL_SELECTION.md) before reading bulk evidence or claiming the work, then register actual runtime provenance. For document and design tasks, authorized [shared assets](SHARED_ASSETS.md) can be declared by brand slug.
 
 A generic session bootstrap prompt is available in [AGENT_BOOTSTRAP.md](AGENT_BOOTSTRAP.md). It deliberately avoids dependence on a particular CLI flag or provider.
 
 ## Change agents or models
 
-The outgoing agent publishes a checkpoint and a handoff offer. The human owner starts the next tool after the previous writer has stopped. The incoming agent reloads the remote repository state, reads the evidence, registers a new run and accepts the handoff. Do not copy entire chat transcripts or rely on undocumented local changes.
+The outgoing agent publishes a checkpoint and a handoff offer. The human owner starts the next tool after the previous writer has stopped. The incoming agent reloads the remote repository state, reads the evidence, performs a fresh preflight, registers a new run and accepts the handoff. Do not copy entire chat transcripts or rely on undocumented local changes.
 
 A model or tool change does not automatically change the issue status. A genuine voluntary pause uses the separate PAUSED procedure.
 
