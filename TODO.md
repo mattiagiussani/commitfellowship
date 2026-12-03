@@ -12,6 +12,14 @@ This is a planning backlog, not an execution queue. Items below do not authorize
 
 The pilot is complete and accepted; a formal 0.1.0 release has not yet been published.
 
+## 0.1.1 — Resource governance and shared assets (documented)
+
+- [x] Define phase-specific execution recommendations, profiles and manual preflight.
+- [x] Define shared asset manifests, authorization and integrity verification.
+- [x] Align bootstrap, provenance and report templates.
+- [ ] Validate positive and negative preflight cases in a public reproducible pilot.
+- [ ] Validate shared asset retrieval across clients in a public reproducible pilot.
+
 ## 0.2 — Parallel collaboration (next priority)
 
 - [ ] Define a parent task, independent child tasks, explicit dependencies and a join condition.
@@ -57,7 +65,7 @@ Do not claim safe concurrent writers on one issue or automatic locking until tho
 ## 0.3 — Optional automated agent dispatch
 
 - [ ] Design a dispatcher that launches a suitable agent when an authorized task is ready or a handoff has been accepted by the scheduling policy.
-- [ ] Investigate supported non-interactive CLI invocation, session bootstrap, provider/model selection and exit/result capture for Codex CLI, OpenCode and Claude Code.
+- [ ] Investigate supported non-interactive CLI invocation, session bootstrap, provider/model selection using the execution contract, native effort mapping, and exit/result capture for Codex CLI, OpenCode and Claude Code.
 - [ ] Assess supported API or integration paths for the coordinator; do not assume the consumer ChatGPT desktop session can be programmatically controlled.
 - [ ] Generate the bootstrap prompt from the current task, protocol and assigned role.
 - [ ] Track process identity, actual runtime provenance, checkpoints and completion evidence; prevent duplicate launches and stale execution.
@@ -65,6 +73,8 @@ Do not claim safe concurrent writers on one issue or automatic locking until tho
 - [ ] Demonstrate a complete automatically dispatched workflow with a human approval gate.
 
 The dispatcher must be optional. The protocol must remain usable with manual session startup and prompt entry, independent of any specific orchestration runtime or model provider. Do not equate an issue update with actual process startup or completion.
+
+- [ ] Implement verified configuration checks and technical budget limits before automatic escalation or fallback.
 
 ## 0.4 — Resilience and recovery
 
