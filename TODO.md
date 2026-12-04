@@ -8,17 +8,18 @@ This is a planning backlog, not an execution queue. Items below do not authorize
 - [x] Record per-run client, provider and model provenance.
 - [x] Validate sequential handoffs across ChatGPT, Codex CLI, OpenCode and Claude Code in [CF-001](https://github.com/mattiagiussani/commitfellowship/issues/1).
 - [x] Adopt Apache-2.0 for the public repository.
-- [ ] Prepare the first formal release.
+- [x] Prepare the first formal release (v0.1.1).
+- [ ] Publish the first formal release on GitHub (maintainer publication step).
 - [ ] Run the example's tests on Python 3.10 to verify its stated minimum version.
 
-The pilot is complete and accepted; a formal 0.1.0 release has not yet been published.
+The pilot is complete and accepted. Version 0.1.0 was a development draft; the first formal release is planned as v0.1.1.
 
-## 0.1.1 — Resource governance and shared assets (documented)
+## 0.1.1 — Resource governance and shared assets (documented and reviewed)
 
 - [x] Define phase-specific execution recommendations, profiles and manual preflight.
 - [x] Define shared asset manifests, authorization and integrity verification.
 - [x] Align bootstrap, provenance and report templates.
-- [ ] Independently review the consolidated documentation in CF-002.
+- [x] Independently review and accept the consolidated documentation in [CF-002](https://github.com/mattiagiussani/commitfellowship/issues/2).
 - [ ] Validate positive and negative preflight cases in a public reproducible pilot, including configuration changes and effort unavailable from the runtime.
 - [ ] Validate import and cross-client retrieval with an authorized, redistributable test asset in a public reproducible pilot.
 
