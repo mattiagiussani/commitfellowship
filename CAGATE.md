@@ -1,0 +1,35 @@
+# CAGATE.md — Completely speculative ideas
+
+*Not every thought needs a task. Some just need a place to live.*
+
+An informal parking lot for ideas, experiments and half-baked architectural thoughts. Unlike [TODO.md](TODO.md), this document is not a roadmap or a commitment. Nothing here authorizes implementation, changes the protocol or promises a release. Ideas can be refined, discarded or promoted to the TODO by the human owner.
+
+## Fellowship Terminal — One terminal to rule them all
+
+**Status:** raw idea — 2026-12-04.
+
+What if an operator could reopen the exact native agent session associated with a GitHub issue, rather than starting a fresh conversation or manually searching session history?
+
+### Possible approach
+
+- Distinguish shared task context (GitHub issues, specifications, reports and checkpoints) from individual agent context (native CLI conversation history).
+- Introduce an optional local session registry mapping a logical session reference to the task, run history, client, native session ID, host and working directory/worktree. Multiple runs may belong to one session; a run is not a session or a process.
+- Explore native session discovery, capture and resume mechanisms in Codex CLI, Claude Code and OpenCode. Verify capabilities against actual installed versions before choosing adapters.
+- Explore a lightweight local dispatcher that observes authorized GitHub issue events through polling or webhooks and opens a dedicated Windows Terminal tab in the appropriate directory, starting or resuming the selected client. Windows Terminal is one possible UI, not a protocol dependency.
+- Start with operator confirmation: open or restore a session, then prepare a prompt; autonomous execution would be a later, separate decision.
+
+### Questions worth exploring
+
+- Is the session still active, stopped, unavailable, or already resumed elsewhere? Can native hooks/events reliably distinguish these cases?
+- How should session references survive a host change, missing history, model change or stale workspace?
+- Can a local registry (possibly SQLite) retain native identifiers without exposing them in public GitHub comments? What is the minimum safe shared reference?
+- How should the dispatcher deduplicate events, verify authorization and current issue state, enforce preflight, and prevent arbitrary commands from being triggered by issue content?
+- Would a local user-session process (for example a small .NET worker) be enough for the first experiment?
+
+No native session IDs, local paths, credentials or conversation logs belong in this public idea file. GitHub remains the shared source of task context; native session restoration is optional and cannot replace checkpoints, fresh state verification, model preflight or human approval.
+
+This is a concept only. No commands, hooks, adapters or terminal integration have been tested as part of this idea.
+
+---
+
+*Ideas are cheap. Implementations need evidence.*
