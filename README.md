@@ -12,7 +12,7 @@ A lightweight coordination protocol, not an orchestration engine. Agents exchang
 
 Agents do not have to run simultaneously or use the same model, provider or local environment. A new session can recover relevant context from the workspace. The initial workflow uses a human owner, a coordinator, an implementer and a reviewer. These are roles, not specific products.
 
-**Current protocol:** 0.1.1-draft. See [CHANGELOG.md](CHANGELOG.md).
+**Current protocol:** 0.1.1. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Resource governance and shared assets
 
@@ -82,6 +82,13 @@ The agents recorded their runs, handoffs, commits and workflow transitions in Gi
 
 This is evidence of sequential, human-started collaboration, not autonomous scheduling or concurrent orchestration.
 
+## Resource governance: completed review
+
+[CF-002](https://github.com/mattiagiussani/commitfellowship/issues/2) consolidated two divergent documentation branches through Codex CLI, independent OpenCode review and ChatGPT coordination, followed by human approval and merge. The review confirmed the unchanged state machine, preserved historical pilot, consistent documentation and examples, and nine regression tests passing on each of Python 3.11 and 3.12. The phase-specific model preflight returned MATCH in both CLI phases. Actual negative preflight/override cases and real shared asset retrieval remain unvalidated.
+
+- [Consolidation report](projects/commitfellowship/protocol/resource-governance/reports/CF-002-consolidation.md)
+- [Independent review](projects/commitfellowship/protocol/resource-governance/reports/CF-002-review.md)
+
 ## Roadmap
 
 The next proposed milestone is parallel collaboration across isolated tasks and branches, followed by optional automated agent dispatch. See [TODO.md](TODO.md) for the planning backlog and the next proposed experiment, **The Fellowship Splits**.
@@ -90,11 +97,11 @@ For speculative ideas that are not yet roadmap commitments, see [CAGATE.md](CAGA
 
 ## Scope and limitations
 
-The current draft specifies a human-supervised GitHub workflow. Other platforms and agent integrations are possible extensions, not certified implementations. It requires no dedicated orchestration server, but it does require suitable repository access and agents or operators able to read and update the workspace.
+The current version specifies a human-supervised GitHub workflow. Other platforms and agent integrations are possible extensions, not certified implementations. It requires no dedicated orchestration server, but it does require suitable repository access and agents or operators able to read and update the workspace.
 
 A state change does not launch, stop or resume an external agent. The protocol is not a security sandbox, a concurrency lock or a substitute for human authorization. Review evidence is limited to the artifacts actually inspected.
 
-**Project status:** open-source protocol, currently 0.1.1-draft. The first formal release is pending.
+**Project status:** early-stage open-source protocol (0.1.1). See [GitHub Releases](https://github.com/mattiagiussani/commitfellowship/releases) for published versions.
 
 ## License and contributions
 
