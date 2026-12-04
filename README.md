@@ -92,4 +92,12 @@ The current draft specifies a human-supervised GitHub workflow. Other platforms 
 
 A state change does not launch, stop or resume an external agent. The protocol is not a security sandbox, a concurrency lock or a substitute for human authorization. Review evidence is limited to the artifacts actually inspected.
 
-**Project status:** initial public draft. Licensing terms have not yet been established; public visibility alone does not grant an open-source license.
+**Project status:** open-source protocol, currently 0.1.1-draft. The first formal release is pending.
+
+## License and contributions
+
+Copyright 2026 Mattia Giussani.
+
+The original documentation, examples and code in this public repository are licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Third-party material, if any, remains subject to its applicable rights and license terms. This license does not extend to separate private repositories or their contents.
+
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). The project is maintainer-led.
