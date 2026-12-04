@@ -1,4 +1,4 @@
-# CAGATE.md — Completely speculative ideas
+# CAGATE.md — **C**ollaborative **A**gent **G**overnance **A**nd **T**echnology **E**xploration
 
 *Not every thought needs a task. Some just need a place to live.*
 
