@@ -12,6 +12,7 @@
 - Add manual preflight, scoped human overrides and legacy compatibility.
 - Distinguish recommended configuration from actual runtime provenance.
 - Add shared asset discovery, manifests, integrity checks and publication constraints.
+- Align the bootstrap, templates and quickstart with the execution and asset conventions.
 - Preserve the state machine and manual dispatch model.
 - Automated dispatch, budget enforcement and negative preflight validation remain future work.
 

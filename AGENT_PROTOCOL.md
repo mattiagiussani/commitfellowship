@@ -4,17 +4,17 @@
 
 ## Purpose and boundaries
 
-Coordinate human operators and AI agents through GitHub Issues and Markdown documents while keeping application source code in its designated repositories. The coordination workspace contains only authorized coordination documentation and shared assets, never restricted data or credentials.
+Coordinate human operators and AI agents through GitHub Issues and Markdown documents while keeping application source code in its designated repositories. The coordination workspace contains only authorized coordination documentation and, where needed, authorized shared assets; never restricted data or credentials.
 
 The human owner is accountable for approvals and final validation. The coordinator prepares work, the implementer executes it, and the reviewer evaluates evidence. These roles may be assigned to different agents or human operators; they do not depend on a particular model or provider.
 
 ## Model selection and resource governance
 
-Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Recommend client, provider, model, reasoning effort and resource profile for each phase. The human operator selects the configuration before launch. The agent performs minimal preflight before claiming or advancing work: unresolved MISMATCH or UNVERIFIED requires correction or explicit human authorization. Record MATCH, OVERRIDE or LEGACY and link PREFLIGHT to the new RUN. No automatic switching, escalation or budget enforcement is provided. Existing tasks without an execution block remain compatible. No new workflow states are introduced.
+Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). The coordinator recommends a configuration per phase; the operator selects it before starting the client. A minimal preflight distinguishes recommended from observed client, provider, model and reasoning effort. Resolve MISMATCH or UNVERIFIED before claiming or advancing work; an explicit human exception is OVERRIDE. MATCH and LEGACY preserve the normal workflow. Repeat preflight and register a new run after a configuration change. Link the PREFLIGHT event to its RUN. The execution convention leaves the workflow states intact. No automatic escalation, fallback, model selection or technical budget enforcement is introduced.
 
 ## Shared assets
 
-Follow [SHARED_ASSETS.md](docs/SHARED_ASSETS.md) for versioned, authorized resources. A task may declare `branding: <brand>`; resolve its manifest and guidelines, verify availability and usage rights, and record the revision and assets actually used. Do not rely on an operator's local filesystem or publish unauthorized originals.
+Follow [SHARED_ASSETS.md](docs/SHARED_ASSETS.md) for versioned asset discovery, manifests, integrity checks and publication rights. A task may declare `branding: <brand>`. Use only assets authorized for the workspace's actual visibility, record the revision consumed and do not assume access to local files. Asset consumers are read-only unless explicitly assigned maintenance.
 
 ## Agent provenance and handoffs
 

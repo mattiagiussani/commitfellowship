@@ -18,8 +18,9 @@ The pilot is complete and accepted; a formal 0.1.0 release has not yet been publ
 - [x] Define phase-specific execution recommendations, profiles and manual preflight.
 - [x] Define shared asset manifests, authorization and integrity verification.
 - [x] Align bootstrap, provenance and report templates.
-- [ ] Validate positive and negative preflight cases in a public reproducible pilot.
-- [ ] Validate shared asset retrieval across clients in a public reproducible pilot.
+- [ ] Independently review the consolidated documentation in CF-002.
+- [ ] Validate positive and negative preflight cases in a public reproducible pilot, including configuration changes and effort unavailable from the runtime.
+- [ ] Validate import and cross-client retrieval with an authorized, redistributable test asset in a public reproducible pilot.
 
 ## 0.2 — Parallel collaboration (next priority)
 
@@ -75,7 +76,7 @@ Do not claim safe concurrent writers on one issue or automatic locking until tho
 
 The dispatcher must be optional. The protocol must remain usable with manual session startup and prompt entry, independent of any specific orchestration runtime or model provider. Do not equate an issue update with actual process startup or completion.
 
-- [ ] Implement verified configuration checks and technical budget limits before automatic escalation or fallback.
+- [ ] Validate client-native mappings, verified configuration checks, technical budget limits, quota handling and explicit fallback policies before introducing automatic escalation or fallback.
 
 ## 0.4 — Resilience and recovery
 

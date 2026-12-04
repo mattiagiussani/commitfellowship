@@ -10,10 +10,11 @@ This repository is a coordination workspace. It is not necessarily the applicati
 - Assign stable task IDs in the form `PROJECT-###`.
 - Before publishing any artifact, remove sensitive material and verify that it is authorized for the workspace's visibility.
 
-## Execution configuration and shared resources
+## Execution recommendations and shared assets
 
-- Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Perform minimal preflight for the assigned phase before bulk reading or substantive work. Stop on unresolved mismatch or unknown prescribed fields; request manual correction or human authorization. Do not switch models, escalate or launch subagents autonomously.
-- For tasks declaring branding or shared resources, follow [SHARED_ASSETS.md](docs/SHARED_ASSETS.md). Verify the manifest, actual files and publication rights; report their revision and usage.
+- Before substantive work, perform the minimal preflight in [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Read the assigned phase's execution recommendation before large reports or source trees. Stop for unresolved mismatch or uncertainty in required fields; do not change models, escalate effort or launch subagents autonomously.
+- Record actual configuration separately from recommendations. For tasks without an execution block, record LEGACY. No preflight result grants additional permissions.
+- When a task specifies branding or shared resources, follow [SHARED_ASSETS.md](docs/SHARED_ASSETS.md). Check the manifest, authorized visibility, version and actual files; record assets consumed. Do not invent missing assets or copy restricted resources into this repository.
 
 ## Mandatory collaboration rules
 

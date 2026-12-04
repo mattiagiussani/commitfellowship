@@ -14,13 +14,16 @@
 
 Link the corresponding [RUN] issue events. Use unknown for unavailable runtime facts.
 
-## Execution configuration and shared assets
+## Execution configuration and shared resources
 
-- Phase recommendation and specification revision:
-- PREFLIGHT result, observed values and sources, any human override:
-- Actual reasoning effort and source:
-- Measured AI usage (if available; units and source):
-- Shared asset manifest revision, assets used and limitations (if applicable):
+- Assigned phase and recommendation (specification reference):
+- Preflight event, result and observed configuration sources (LEGACY if no recommendation):
+- Observed reasoning effort and source; explicit overrides or subsequent runs:
+- Actual reported AI usage or cost, if available and authorized for publication (units and source):
+- Shared assets consumed, if applicable (canonical revision, IDs, integrity checks and restrictions):
+- Missing resources or other limitations:
+
+Keep AI usage separate from human effort. Do not infer measured cost from a resource profile.
 
 ## Summary
 

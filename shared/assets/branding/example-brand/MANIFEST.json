@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "brand": "example-brand",
+  "status": "pending-import",
+  "guidelines": "GUIDELINES.md",
+  "source": {
+    "path": null,
+    "status": "pending-import",
+    "provenance": "Fictional example; no source supplied."
+  },
+  "typography": {},
+  "colors": {},
+  "assets": [],
+  "templates": []
+}

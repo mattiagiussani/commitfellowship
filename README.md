@@ -60,6 +60,8 @@ Use these documents as the starting configuration of a coordination workspace. C
 - [ISSUE_TEMPLATE.md](ISSUE_TEMPLATE.md): tracking issue template.
 - [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md): implementation report template.
 
+See the [quickstart](docs/QUICKSTART.md) and [bootstrap prompt](docs/AGENT_BOOTSTRAP.md) for phase-specific startup and handoff instructions.
+
 Create the status labels described in the protocol, or use the documented issue-body fallback. Define the human owner and role assignments for each task. Give agents access only to the repositories and environments they actually need. Instruct participating agents to read the protocol and their assigned issue before working.
 
 ## Multi-tool collaboration

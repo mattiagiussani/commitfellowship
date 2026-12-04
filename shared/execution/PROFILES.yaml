@@ -1,13 +1,18 @@
 schemaVersion: "1.0"
+basis: "Qualitative operating guidance, not a measured cost or usage limit."
 profiles:
   economy:
-    use: "Short, bounded or repetitive work"
+    use: "Small, bounded or repetitive transformations."
+    policy: "Prefer adequate low-resource settings; no automatic escalation."
   balanced:
-    use: "Ordinary implementation, testing and analysis"
+    use: "Ordinary development, tests, analysis and documentation."
+    policy: "Prefer a suitable model and moderate effort where supported."
   premium:
-    use: "Complex architecture or critical review; explicit justification"
+    use: "Complex design, critical debugging or intensive review."
+    policy: "Explicit coordinator rationale and human selection before startup."
   unclassified:
-    use: "Uncalibrated or uncertain configurations"
+    use: "Uncalibrated or unfamiliar configurations."
+    policy: "Confirm the selection and scope with the operator."
 defaults:
   mismatch_policy: require_confirmation
   automatic_escalation: false

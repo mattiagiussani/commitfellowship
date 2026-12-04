@@ -1,3 +1,5 @@
 # Shared assets
 
-See [shared asset management](../../docs/SHARED_ASSETS.md). The example brand slug in the guide is fictional. No actual brand files are supplied. Add only assets authorized for the workspace's visibility.
+See [Shared asset management](../../docs/SHARED_ASSETS.md) for discovery, manifests, integrity and publication rights.
+
+The [fictional example](branding/example-brand/README.md) demonstrates a pending-import manifest. It contains no logos, private resources or third-party files. A real workspace should add only assets authorized for its actual visibility. Do not copy private assets into this public example.

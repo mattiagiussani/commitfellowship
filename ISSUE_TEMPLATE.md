@@ -27,22 +27,27 @@
 - Authorized handoff sequence (if any): <sequence>
 - Actual tool, provider and model: recorded per run in issue comments; planned selections are not evidence of execution.
 
-## Execution recommendation (per phase)
+## Recommended execution and assets
 
-See [model selection](docs/MODEL_SELECTION.md). Include the following block in the canonical task specification, replacing fictional example identifiers with verified local aliases. Explain an absent recommendation.
+- Phase: <implementation, review, or other assigned phase>
+- Recommended configuration: <link to canonical execution block; explain if not specified>
+- Preflight and any override: <event reference when available>
+- Branding or shared assets: <optional brand identifier or authorized canonical reference>
+
+Include a separate execution block for each AI phase in the task specification, replacing these fictional example values:
 
 ```yaml
 execution:
   client: example-cli
-  provider: example-provider
-  recommended_model: example-model
+  provider: example-router
+  recommended_model: example-balanced
   reasoning_effort: medium
   resource_profile: balanced
   mismatch_policy: require_confirmation
   automatic_escalation: false
 ```
 
-Record actual configuration and preflight separately in issue events. Optionally declare `branding: example-brand` for authorized shared resources; see [shared assets](docs/SHARED_ASSETS.md).
+See [model selection](docs/MODEL_SELECTION.md) and [shared assets](docs/SHARED_ASSETS.md). Recommendations do not establish actual execution or authorization.
 
 ## References and deliverables
 
