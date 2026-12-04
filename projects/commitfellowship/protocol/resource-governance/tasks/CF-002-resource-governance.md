@@ -16,4 +16,8 @@ Introduce public draft 0.1.1 with per-phase execution recommendations, manual pr
 - No unauthorized materials or private project references are published.
 - Implementation report records actual checks and limitations; independent review and human approval precede closure.
 
+## Consolidation assignment
+
+The [coordinator’s checkpoint and execution recommendation](https://github.com/mattiagiussani/commitfellowship/issues/2#issuecomment-7417813357) authorize reconciling the two branches on PR #3. The licensing and governance decisions adopted separately on main are inputs to this phase and retain their original scope.
+
 The implementation run began under 0.1.0-draft; the new convention applies prospectively. This specification consolidates the originally authorized issue scope, not additional work.

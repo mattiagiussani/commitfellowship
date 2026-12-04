@@ -11,7 +11,7 @@ Assigned role and phase: <role and phase>
 Authorized task ID: <task-id>
 
 Read the current AGENTS.md, AGENT_PROTOCOL.md and
-docs/MODEL_SELECTION.md, then the issue and the execution block
+docs/MODEL_SELECTION.md, then the issue, its latest comments and the execution block
 for your assigned phase. Perform the minimal preflight before
 loading extensive reports, attachments or application sources.
 Report expected and observed configuration, sources and result.
@@ -20,20 +20,18 @@ stop and request manual selection or explicit human authorization.
 Do not switch models or escalate autonomously. For a task without
 an execution recommendation, report LEGACY.
 
-After preflight is resolved, read AGENT_PROVENANCE.md, issue
-comments, the full task specification and relevant checkpoints.
-If branding or shared assets are required, read docs/SHARED_ASSETS.md
-and verify the manifest, authorization, revision and actual files.
-
-Verify your assignment and the current state before changing anything.
-Register a new [RUN] with your actual client, tool version, inference
+After preflight is resolved, read AGENT_PROVENANCE.md and verify
+your assignment and current issue state. Register a new [RUN] with your actual client, tool version, inference
 provider, model identifier, model_source, reasoning_effort and
 reasoning_effort_source. Correlate [PREFLIGHT] to the new RUN and
 record any explicit OVERRIDE. Use unknown for facts
 you cannot verify. Never reveal credentials, local private paths,
 account IDs or raw diagnostic logs.
 
-Accept any applicable handoff, then execute only your assigned phase.
+Read the full task specification and relevant checkpoints before
+accepting a handoff. If branding or shared assets are required, read
+docs/SHARED_ASSETS.md and verify the manifest, authorization, revision
+and actual files. Execute only your assigned phase.
 Use the task's acceptance criteria. Record actual test results and
 references. Keep state transitions and reports linked to your run ID.
 Do not act as the next agent, close the issue or deploy to production.

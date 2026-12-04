@@ -7,19 +7,20 @@ This is a planning backlog, not an execution queue. Items below do not authorize
 - [x] Define the Git-native collaboration protocol, state machine and human approval gate.
 - [x] Record per-run client, provider and model provenance.
 - [x] Validate sequential handoffs across ChatGPT, Codex CLI, OpenCode and Claude Code in [CF-001](https://github.com/mattiagiussani/commitfellowship/issues/1).
-- [ ] Decide licensing and prepare the first formal release.
+- [x] Adopt Apache-2.0 for the public repository.
+- [ ] Prepare the first formal release.
 - [ ] Run the example's tests on Python 3.10 to verify its stated minimum version.
 
 The pilot is complete and accepted; a formal 0.1.0 release has not yet been published.
 
-## 0.1.1 — Resource governance and shared assets
+## 0.1.1 — Resource governance and shared assets (documented)
 
-- [x] Specify per-phase configuration recommendations, manual preflight, overrides and legacy compatibility.
-- [x] Add an editable catalog and qualitative resource profiles.
-- [x] Specify shared asset discovery, integrity, usage rights and version references.
-- [ ] Independently review and validate the documentation in CF-002.
-- [ ] Exercise MATCH, MISMATCH, UNVERIFIED and OVERRIDE with actual clients; test a configuration change and an effort not exposed by the runtime.
-- [ ] Validate an authorized shared-asset import and independent consumption with a real, redistributable test asset.
+- [x] Define phase-specific execution recommendations, profiles and manual preflight.
+- [x] Define shared asset manifests, authorization and integrity verification.
+- [x] Align bootstrap, provenance and report templates.
+- [ ] Independently review the consolidated documentation in CF-002.
+- [ ] Validate positive and negative preflight cases in a public reproducible pilot, including configuration changes and effort unavailable from the runtime.
+- [ ] Validate import and cross-client retrieval with an authorized, redistributable test asset in a public reproducible pilot.
 
 ## 0.2 — Parallel collaboration (next priority)
 
@@ -66,15 +67,16 @@ Do not claim safe concurrent writers on one issue or automatic locking until tho
 ## 0.3 — Optional automated agent dispatch
 
 - [ ] Design a dispatcher that launches a suitable agent when an authorized task is ready or a handoff has been accepted by the scheduling policy.
-- [ ] Investigate supported non-interactive CLI invocation, session bootstrap, provider/model selection and exit/result capture for Codex CLI, OpenCode and Claude Code.
+- [ ] Investigate supported non-interactive CLI invocation, session bootstrap, provider/model selection using the execution contract, native effort mapping, and exit/result capture for Codex CLI, OpenCode and Claude Code.
 - [ ] Assess supported API or integration paths for the coordinator; do not assume the consumer ChatGPT desktop session can be programmatically controlled.
-- [ ] Generate the bootstrap prompt from the current task, protocol and assigned role; resolve the execution recommendation before process startup.
-- [ ] Implement and validate client-native configuration mappings, actual configuration checks, authorized budget limits, quota handling and explicit fallback policies.
+- [ ] Generate the bootstrap prompt from the current task, protocol and assigned role.
 - [ ] Track process identity, actual runtime provenance, checkpoints and completion evidence; prevent duplicate launches and stale execution.
 - [ ] Keep human approval and production authorization gates explicit, even when dispatch is automated.
 - [ ] Demonstrate a complete automatically dispatched workflow with a human approval gate.
 
 The dispatcher must be optional. The protocol must remain usable with manual session startup and prompt entry, independent of any specific orchestration runtime or model provider. Do not equate an issue update with actual process startup or completion.
+
+- [ ] Validate client-native mappings, verified configuration checks, technical budget limits, quota handling and explicit fallback policies before introducing automatic escalation or fallback.
 
 ## 0.4 — Resilience and recovery
 

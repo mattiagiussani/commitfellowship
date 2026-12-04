@@ -20,7 +20,7 @@ Declare an optional brand identifier, such as `branding: example-brand`, in the 
 
 ## Change agents or models
 
-The outgoing agent publishes a checkpoint and a handoff offer. The human owner starts the next tool after the previous writer has stopped. The incoming agent reloads the remote repository state, reads the evidence, performs a new preflight, registers a new run and accepts the handoff. Do not copy entire chat transcripts or rely on undocumented local changes.
+The outgoing agent publishes a checkpoint and a handoff offer. The human owner starts the next tool after the previous writer has stopped. The incoming agent checks the assignment and remote issue state, performs a new preflight, and registers a new run. They read the supporting evidence before accepting the handoff. Do not copy entire chat transcripts or rely on undocumented local changes.
 
 A model or tool change does not automatically change the issue status. A genuine voluntary pause uses the separate PAUSED procedure.
 

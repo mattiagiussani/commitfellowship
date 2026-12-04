@@ -38,7 +38,7 @@ provider: unknown | model: unknown | model_source: unknown
 
 ## Preflight and configuration
 
-Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Correlate an append-only [PREFLIGHT] event to the run, including expected and observed configuration, sources, result and any explicit override. A stopped preflight may use run: not-started; it does not claim work. Repeat preflight and register a new run after changing the selected configuration. The convention applies prospectively: do not rewrite historical events.
+Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). Correlate an append-only [PREFLIGHT] event to the run, including expected and observed configuration, sources, result and any explicit override. A stopped preflight may use run: not-started; it does not claim work. Repeat preflight and register a new run after changing the selected configuration. Keep operator-confirmed values distinct from runtime attestation. The convention applies prospectively: do not rewrite historical events.
 
 ## Linking actions and evidence
 

@@ -10,7 +10,7 @@ The human owner is accountable for approvals and final validation. The coordinat
 
 ## Model selection and resource governance
 
-Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). The coordinator recommends a configuration per phase; the operator selects it before starting the client. A minimal preflight distinguishes recommended from observed client, provider, model and reasoning effort. Resolve MISMATCH or UNVERIFIED before claiming or advancing work; an explicit human exception is OVERRIDE. MATCH and LEGACY preserve the normal workflow. Register a new run after a configuration change. No automatic escalation, fallback, model selection or technical budget enforcement is introduced.
+Follow [MODEL_SELECTION.md](docs/MODEL_SELECTION.md). The coordinator recommends a configuration per phase; the operator selects it before starting the client. A minimal preflight distinguishes recommended from observed client, provider, model and reasoning effort. Resolve MISMATCH or UNVERIFIED before claiming or advancing work; an explicit human exception is OVERRIDE. MATCH and LEGACY preserve the normal workflow. Repeat preflight and register a new run after a configuration change. Link the PREFLIGHT event to its RUN. The execution convention leaves the workflow states intact. No automatic escalation, fallback, model selection or technical budget enforcement is introduced.
 
 ## Shared assets
 

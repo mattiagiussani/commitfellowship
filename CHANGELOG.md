@@ -1,16 +1,22 @@
 # Changelog
 
+## Unreleased — licensing and project governance (2026-12-04)
+
+- Adopt Apache-2.0 for the original documentation and code in the public repository.
+- Add LICENSE, NOTICE and contribution guidelines.
+- No protocol changes or formal release.
+
 ## 0.1.1-draft — 2026-12-03
 
-- Per-phase model recommendations, qualitative resource profiles and manual execution preflight.
-- Explicit expected/observed configuration, mismatch and uncertainty handling, human overrides and run provenance.
-- Shared asset discovery, manifest, integrity checks and visibility-aware publication rules.
-- Updated bootstrap, templates, quickstart and roadmap; backward-compatible task states.
-- Documentation only: no automatic dispatcher, technical budget enforcement, concurrency lock or client adapter.
+- Add phase-specific execution recommendations and qualitative resource profiles.
+- Add manual preflight, scoped human overrides and legacy compatibility.
+- Distinguish recommended configuration from actual runtime provenance.
+- Add shared asset discovery, manifests, integrity checks and publication constraints.
+- Align the bootstrap, templates and quickstart with the execution and asset conventions.
+- Preserve the state machine and manual dispatch model.
+- Automated dispatch, budget enforcement and negative preflight validation remain future work.
 
 ## 0.1.0-draft
 
-- Initial Git-native human-governed collaboration protocol, state machine, activity accounting, run provenance and handoffs.
-- Public sequential pilot CF-001 completed and accepted on December 1, 2026.
-
-Draft versions describe documentation revisions, not formal tagged releases. Licensing remains undecided.
+- Initial Git-native collaboration protocol, state machine, run provenance and handoffs.
+- Documented sequential cross-client pilot CF-001.

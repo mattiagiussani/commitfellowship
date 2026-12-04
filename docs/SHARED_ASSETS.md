@@ -10,7 +10,7 @@ A task may declare a brand identifier:
 branding: example-brand
 ```
 
-This fictional identifier resolves to `shared/assets/branding/example-brand/MANIFEST.json` in the designated workspace. Read its README and guidelines. Check availability, version, restrictions and integrity before use. Record the commit and assets actually consumed in the report. If the client cannot retrieve binary files, use an authorized transfer or another agent with suitable access. Do not invent missing logos, files or evidence of access.
+This fictional identifier resolves to `shared/assets/branding/example-brand/MANIFEST.json` in the designated workspace. Read its README and guidelines. Check availability, version, restrictions and integrity before use. Record the commit and assets actually consumed in the report. If the client cannot retrieve binary files, report the limitation or request an authorized transfer. Do not invent missing logos, files or evidence of access.
 
 The public protocol repository is not a storage location for private materials. A consuming workspace may be private or public, depending on its contents and publication rights. If another authorized asset repository is used, specify its canonical reference and revision in the task. Do not publish restricted links or paths in a public issue.
 
@@ -36,7 +36,7 @@ Create directories only as authorized resources are added. Preserve original for
 
 Use JSON with schemaVersion "1.0", brand, status (pending-import, partial, ready), guidelines, source, typography, colors, assets and templates. Source records identify the original material, its status and provenance; include sizeBytes and sha256 only when actually verified. Every available asset or template records id, relative path, category, format, sha256, sizeBytes, provenance and usage restrictions. Record width, height, background and derivedFrom where applicable.
 
-Paths are relative to the brand directory and must not escape it. A manifest entry is not proof that the file exists: verify actual bytes against SHA-256. A partial manifest may contain usable resources even when the original cannot be shared. The fictional [example manifest](../shared/assets/branding/example-brand/MANIFEST.json) intentionally lists no available assets.
+Paths must be relative to the brand directory and must stay within it. Keep local drive paths and temporary access URLs out of the manifest. A manifest entry is not proof that the file exists: verify actual bytes against SHA-256. A partial manifest may contain usable resources even when the original cannot be shared. The fictional [example manifest](../shared/assets/branding/example-brand/MANIFEST.json) intentionally lists no available assets.
 
 ## Import and maintenance
 

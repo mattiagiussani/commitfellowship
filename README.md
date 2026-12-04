@@ -12,9 +12,17 @@ A lightweight coordination protocol, not an orchestration engine. Agents exchang
 
 Agents do not have to run simultaneously or use the same model, provider or local environment. A new session can recover relevant context from the workspace. The initial workflow uses a human owner, a coordinator, an implementer and a reviewer. These are roles, not specific products.
 
+**Current protocol:** 0.1.1-draft. See [CHANGELOG.md](CHANGELOG.md).
+
+## Resource governance and shared assets
+
+A phase-specific execution recommendation helps operators choose a suitable model before launch. A manual preflight compares prescribed and observed configuration, with explicit human overrides and separate runtime provenance. See [model selection](docs/MODEL_SELECTION.md) and the [customizable catalog](shared/execution/README.md).
+
+Versioned [shared assets](docs/SHARED_ASSETS.md) allow agents to reuse authorized resources across hosts using manifests and integrity checks. Neither feature is an automated dispatcher, a security boundary or a technical spending limit.
+
 ## Repository boundaries
 
-The coordination workspace can be separate from application repositories. It contains only authorized, minimized coordination material. Application source code, secrets, restricted data and production access remain in their designated environments.
+The coordination workspace can be separate from application repositories. It contains only authorized, minimized coordination material and shared assets. Application source code, secrets, restricted data and production access remain in their designated environments.
 
 ```text
 projects/
@@ -31,7 +39,7 @@ Create directories as their documents are needed. This example is fictional.
 ## Typical workflow
 
 1. The coordinator prepares the task, acceptance criteria and tracking issue.
-2. The implementer reads the protocol, issue and task specification, claims the work, implements it in the authorized application workspace and runs tests.
+2. The operator selects the recommended configuration; the implementer performs preflight, reads the relevant specification and claims the work, implements it in the authorized application workspace and runs tests.
 3. The implementer publishes a sanitized report and records the implementation outcome.
 4. The reviewer examines the report and, when authorized and available, the relevant diff and evidence.
 5. The human owner validates the outcome and authorizes closure. Production deployment requires separate explicit authorization.
@@ -42,15 +50,6 @@ READY -> IN_PROGRESS -> IMPLEMENTED -> REVIEW -> REVIEWED -> DONE
 
 The protocol also supports pauses, blockers, feedback requests and review iterations.
 
-## Model selection and shared resources
-
-The 0.1.1 draft adds two optional coordination conventions:
-
-- [Model selection and resource governance](docs/MODEL_SELECTION.md): phase-specific recommendations, editable model catalog, qualitative resource profiles and manual preflight. The operator retains control over configuration, exceptions and escalation.
-- [Shared asset management](docs/SHARED_ASSETS.md): canonical, versioned resources with manifests, integrity checks and visibility-aware publication rights.
-
-Preflight is a procedural safeguard, not automatic model switching or a technical spending limit. Shared resources are optional and must be authorized for the workspace.
-
 ## Getting started
 
 Use these documents as the starting configuration of a coordination workspace. Choose its visibility according to the information you are authorized to share.
@@ -60,13 +59,14 @@ Use these documents as the starting configuration of a coordination workspace. C
 - [AGENT_PROVENANCE.md](AGENT_PROVENANCE.md): per-run tool and model identity, evidence correlation and cross-agent handoffs.
 - [ISSUE_TEMPLATE.md](ISSUE_TEMPLATE.md): tracking issue template.
 - [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md): implementation report template.
-- [CHANGELOG.md](CHANGELOG.md): documentation revisions.
 
-Create the status labels described in the protocol, or use the documented issue-body fallback. Define the human owner and role assignments for each task. Give agents access only to the repositories and environments they actually need. Show the phase's recommended configuration to the operator before launching an agent. Instruct participating agents to perform preflight, read the protocol and their assigned issue before substantive work.
+See the [quickstart](docs/QUICKSTART.md) and [bootstrap prompt](docs/AGENT_BOOTSTRAP.md) for phase-specific startup and handoff instructions.
+
+Create the status labels described in the protocol, or use the documented issue-body fallback. Define the human owner and role assignments for each task. Give agents access only to the repositories and environments they actually need. Instruct participating agents to read the protocol and their assigned issue before working.
 
 ## Multi-tool collaboration
 
-The protocol records actual client, provider and model information per run, rather than assigning a fixed model to each role. Tool changes and model changes are explicit handoffs or new execution segments. Provenance is self-reported, not cryptographic attestation.
+The protocol recommends configuration per phase while recording actual client, provider and model information separately per run. Tool changes and model changes are explicit handoffs or new execution segments. Provenance is self-reported, not cryptographic attestation.
 
 See [the quickstart](docs/QUICKSTART.md) and [the multi-agent pilot](examples/multi-agent-pilot/README.md) for the first cross-client experiment.
 
@@ -86,10 +86,20 @@ This is evidence of sequential, human-started collaboration, not autonomous sche
 
 The next proposed milestone is parallel collaboration across isolated tasks and branches, followed by optional automated agent dispatch. See [TODO.md](TODO.md) for the planning backlog and the next proposed experiment, **The Fellowship Splits**.
 
+For speculative ideas that are not yet roadmap commitments, see [CAGATE.md](CAGATE.md) — our informal brainstorming parking lot.
+
 ## Scope and limitations
 
 The current draft specifies a human-supervised GitHub workflow. Other platforms and agent integrations are possible extensions, not certified implementations. It requires no dedicated orchestration server, but it does require suitable repository access and agents or operators able to read and update the workspace.
 
 A state change does not launch, stop or resume an external agent. The protocol is not a security sandbox, a concurrency lock or a substitute for human authorization. Review evidence is limited to the artifacts actually inspected.
 
-**Project status:** 0.1.1-draft (documentation revision, not a formal release). Licensing terms have not yet been established; public visibility alone does not grant an open-source license.
+**Project status:** open-source protocol, currently 0.1.1-draft. The first formal release is pending.
+
+## License and contributions
+
+Copyright 2026 Mattia Giussani.
+
+The original documentation, examples and code in this public repository are licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Third-party material, if any, remains subject to its applicable rights and license terms. This license does not extend to separate private repositories or their contents.
+
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). The project is maintainer-led.
