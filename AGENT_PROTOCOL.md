@@ -1,6 +1,6 @@
 # CommitFellowship — Agent Collaboration Protocol
 
-**Version:** 0.1.1-draft
+**Version:** 0.1.1
 
 ## Purpose and boundaries
 
