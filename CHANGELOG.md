@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — licensing and project governance (2026-12-04)
+
+- Adopt Apache-2.0 for the original documentation and code in the public repository.
+- Add LICENSE, NOTICE and contribution guidelines.
+- No protocol changes or formal release.
+
 ## 0.1.1-draft — 2026-12-03
 
 - Add phase-specific execution recommendations and qualitative resource profiles.
