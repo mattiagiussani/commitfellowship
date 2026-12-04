@@ -7,7 +7,8 @@ This is a planning backlog, not an execution queue. Items below do not authorize
 - [x] Define the Git-native collaboration protocol, state machine and human approval gate.
 - [x] Record per-run client, provider and model provenance.
 - [x] Validate sequential handoffs across ChatGPT, Codex CLI, OpenCode and Claude Code in [CF-001](https://github.com/mattiagiussani/commitfellowship/issues/1).
-- [ ] Decide licensing and prepare the first formal release.
+- [x] Adopt Apache-2.0 for the public repository.
+- [ ] Prepare the first formal release.
 - [ ] Run the example's tests on Python 3.10 to verify its stated minimum version.
 
 The pilot is complete and accepted; a formal 0.1.0 release has not yet been published.
