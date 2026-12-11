@@ -30,6 +30,33 @@ No native session IDs, local paths, credentials or conversation logs belong in t
 
 This is a concept only. No commands, hooks, adapters or terminal integration have been tested as part of this idea.
 
+## Fellowship Dashboard — One dashboard to see them all
+
+**Status:** raw idea — 2026-12-11.
+
+What if the shared GitHub workspace could also provide a lightweight, read-only view of the entire Fellowship's workload? After a day of parallel work across multiple projects and agents, simply counting closed issues does not tell the whole story.
+
+### Possible approach
+
+- Read GitHub issues across explicitly selected repositories and distinguish GitHub's native state (open or closed) from CommitFellowship's canonical workflow status. Resolve the status label first, with the issue-body field as the documented fallback.
+- Show a compact overview of total issues, open/closed counts, completion ratio, workflow distribution and recent closures.
+- Group issues by project or feature, with stacked progress bars and filters for active, completed and waiting work. Link each item to its source issue.
+- Cross-check state against status. Flag open issues marked DONE, closed issues not marked DONE, missing or conflicting workflow statuses and other protocol inconsistencies rather than silently correcting them.
+- Highlight work awaiting human review or final approval, external feedback and blocked tasks. Provide a drill-down to the evidence and checkpoints already recorded in GitHub.
+- Explore a CLI summary, a generated Markdown report or a small interactive dashboard before committing to a particular UI or stack.
+
+### Questions worth exploring
+
+- Can we obtain a complete, paginated inventory while respecting GitHub permissions, API limits and the user's chosen repository scope?
+- How should legacy issues, conflicting labels, missing metadata and reopened issues be represented?
+- Can the dashboard distinguish work completed today from work merely closed today, without inferring effort from elapsed calendar time or issue counts?
+- How should project grouping and status resolution work across different repository conventions?
+- Could the same view help an operator identify administrative backlog before starting new work, without turning a review candidate into an automatic approval?
+
+Issue counts are coordination metrics, not measures of productivity, cost, code quality or hours worked. A REVIEWED issue is not DONE until the human owner authorizes closure. The initial experiment should be read-only; any write action would require separate authorization and normal protocol transitions.
+
+Keep private repository data, customer names, issue contents and credentials out of public reports and telemetry. This is a concept only; no dashboard, collector or reconciliation logic has been implemented or tested as part of this idea.
+
 ---
 
 *Ideas are cheap. Implementations need evidence.*
