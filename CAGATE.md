@@ -57,6 +57,23 @@ Issue counts are coordination metrics, not measures of productivity, cost, code 
 
 Keep private repository data, customer names, issue contents and credentials out of public reports and telemetry. This is a concept only; no dashboard, collector or reconciliation logic has been implemented or tested as part of this idea.
 
+
+## Fellowship Fuel Gauge — Token accounting per run
+
+**Status:** raw idea — 2026-12-18.
+
+When multiple agents run concurrently, an account-level usage dashboard makes it difficult to attribute resource consumption to individual tasks, models or failed attempts. Could a deterministic local collector provide a useful per-run fuel gauge without using an LLM?
+
+### Possible approach
+
+- Explore native usage telemetry, starting with Codex CLI session JSONL token-count events; verify actual schemas and counter semantics against installed versions before adding adapters for other clients.
+- Associate local session identifiers and run boundaries with task, run, client, model and reasoning effort through the optional session registry. Account for multiple runs within a session, resumptions, compaction, concurrent sessions and model changes.
+- Calculate deltas from cumulative counters without double-counting; distinguish uncached input, cached input, output and reasoning tokens, avoiding duplicate accounting when a field is already included in another total.
+- Keep observed token metrics separate from estimated credits using a versioned rate card with provider, model, speed and effective date. Do not represent estimates as official subscription quota usage.
+- Compare resource consumption per completed task, including unsuccessful runs, and integrate aggregates into the proposed Fellowship Dashboard if useful.
+
+Keep collection local and read-only; publish only explicitly approved aggregates. Never export conversation content, raw session logs, credentials or native session IDs. Missing or ambiguous telemetry should be marked unknown rather than inferred. No collector, pricing adapter or telemetry mapping has been implemented or tested for this idea.
+
 ---
 
 *Ideas are cheap. Implementations need evidence.*
